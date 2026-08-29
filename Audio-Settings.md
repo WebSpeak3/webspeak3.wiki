@@ -1,0 +1,28 @@
+# Audio Settings & Voice Activation
+
+WebSpeak3 currently transmits voice using **voice activation** (it starts sending audio automatically once you speak loud enough) — there is no push-to-talk yet. This page covers how to tune that, and the other audio options available.
+
+## Playback (Options → Wiedergabe)
+
+- **Ausgabegerät (Output device)** — pick which speaker/headset WebSpeak3 plays audio through. Works even in browsers that don't support `AudioContext.setSinkId` natively.
+- **Voice volume** — overall playback volume, shown in dB.
+- **Play test tone** — plays a short tone through the selected output device, so you can check it's the right one before joining a server.
+
+## Recording (Options → Aufnahme)
+
+- **Mikrofon (Input device)** — pick which microphone to use.
+- **Voice activation threshold** — the slider under the mic level bar. Speak normally and watch the live level bar; set the threshold just above your room's background noise level so WebSpeak3 doesn't key up on silence, but does key up as soon as you talk.
+- **Hangover delay** — how many seconds WebSpeak3 keeps transmitting after your volume drops back below the threshold, so short pauses mid-sentence don't cut you off. Increase it if you're getting clipped; decrease it if your channel hears too much trailing silence after you stop talking.
+- **Test** button — lets you hear your own mic through your selected output device (with the level bar active) so you can tune the threshold without actually connecting to a server.
+- **Echo cancellation** / **Noise suppression** — standard browser-level audio processing toggles. Turn noise suppression off if it's cutting into your voice or reacting strangely to background sound; turn echo cancellation off only if you're using headphones and it's causing audio artifacts.
+
+## Permissions
+
+Your browser will ask for microphone permission the first time you enable the mic. If you don't see a prompt, or audio never activates:
+
+- Check your browser's site settings for the WebSpeak3 URL — the mic permission may have been previously denied and needs to be reset there.
+- **Microphone access requires a secure context.** It works on `localhost` (and on the official hosted client/demo, which are HTTPS). If you're self-hosting and accessing WebSpeak3 over plain HTTP from another device, the browser will block mic access — put it behind an HTTPS reverse proxy for that.
+
+## Known limitations
+
+Safari and Mobile Safari's audio/microphone behavior is still marked experimental — see the [beta roadmap](https://github.com/Moepchi/webspeak3/blob/main/ROADMAP.md) for the current status. If something doesn't work as expected there, a bug report with your Safari version and OS is genuinely useful.

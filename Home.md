@@ -1,7 +1,10 @@
 # WebSpeak3 Wiki
 
-Welcome! This wiki documents how to customize and extend WebSpeak3.
+Welcome! This wiki covers using and customizing WebSpeak3 beyond what's in the [README](https://github.com/Moepchi/webspeak3#readme) (for installation, deployment, and architecture, see the README and the [beta roadmap](https://github.com/Moepchi/webspeak3/blob/main/ROADMAP.md)).
 
 ## Pages
 
-- [Creating a Custom Design](Creating-a-Custom-Design) — how to build your own visual theme for WebSpeak3 using CSS, no coding required.
+- [Creating a Custom Design](Creating-a-Custom-Design) — build your own visual theme for WebSpeak3 using CSS, no coding required.
+- [Soundpacks & Custom Notification Sounds](Soundpacks) — replace event sounds one at a time, or import a whole `.ts3soundpack`.
+- [Audio Settings & Voice Activation](Audio-Settings) — tuning the mic, voice-activation threshold, hangover delay, and playback device.
+- [FAQ & Troubleshooting](FAQ-and-Troubleshooting) — common connection, microphone, and browser-support questions.
