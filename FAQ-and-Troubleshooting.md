@@ -50,6 +50,9 @@ The main [README](https://github.com/Moepchi/webspeak3#-installation) covers Doc
 **I'm self-hosting and something doesn't work that works on the official demo/client.**
 Check that you're serving over HTTPS if you need microphone access from anywhere other than `localhost`, and that your reverse proxy (if any) passes WebSocket connections through correctly (the gateway uses a WebSocket, not plain HTTP, for the browser connection).
 
+**I restarted/redeployed the gateway and clients briefly dropped, then came back on their own — is that expected?**
+Yes. On `SIGTERM` (e.g. `docker compose up -d --force-recreate` or any other container restart), the gateway gracefully disconnects every live TeamSpeak session first, instead of just killing the process — this avoids the target server briefly rejecting a fast client-side reconnect with `ClientTooManyClonesConnected` (stale duplicate identity). The browser then auto-reconnects with exponential backoff and resumes the same session. Nothing to configure; this is built in as of `v0.12.3-beta.3`.
+
 ## Reporting a problem
 
 Please use [GitHub Issues](https://github.com/Moepchi/webspeak3/issues). Include your browser and version, operating system, how you're running WebSpeak3 (official client/demo vs. self-hosted), and whether the issue is about voice, microphone access, or just the interface — see the [roadmap's feedback section](https://github.com/Moepchi/webspeak3/blob/main/ROADMAP.md#feedback) for details.
