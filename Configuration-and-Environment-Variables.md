@@ -57,6 +57,16 @@ services:
 
 ### Screen sharing (TURN)
 
+> **Status:** screen streaming is **alpha**. It only works with TeamSpeak 6 servers and native TS6 clients, using direct peer-to-peer connections. TS6's "Server" mode (SFU) isn't supported. See the [roadmap](https://github.com/Moepchi/webspeak3/blob/main/ROADMAP.md).
+
+TURN is optional. Without it, browsers only use STUN (TeamSpeak's and Google's public STUN servers). That's enough for most home connections, but not when either side is behind CGNAT, a symmetric NAT or a strict firewall; then the stream stays black. A TURN server relays the stream in those cases.
+
+Where to get one:
+
+- **Your own [coturn](https://github.com/coturn/coturn)** (free, any small VPS): enable `use-auth-secret` with a `static-auth-secret`, and set the same value as `TURN_SECRET` here.
+- **A hosted TURN service with fixed credentials:** use `TURN_USERNAME` / `TURN_CREDENTIAL`.
+- Services that only hand out short-lived credentials through their own API (e.g. Cloudflare, Twilio) aren't supported yet.
+
 | Variable | Default | Purpose |
 |---|---|---|
 | `TURN_URLS` | unset | Comma-separated TURN URLs (e.g. `turn:turn.example.com:3478`) handed to browsers for screen streams. They help when viewers or streamers are behind NATs where a direct connection fails. |
