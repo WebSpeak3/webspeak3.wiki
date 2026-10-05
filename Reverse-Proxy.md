@@ -17,9 +17,16 @@ The gateway sends a keepalive every 20 seconds, so default proxy timeouts are fi
 
 ## `TRUST_PROXY` and the client IP
 
-Behind a proxy, every connection comes from the proxy's address, so the per-IP limit (`MAX_CONNECTIONS_PER_IP`) would treat all users as one. With `TRUST_PROXY=1` the gateway uses the client IP the proxy reports instead: the `CF-Connecting-IP` header if present, otherwise the **first** address in `X-Forwarded-For`.
+Behind a proxy, every connection comes from the proxy's address, so the per-IP limit (`MAX_CONNECTIONS_PER_IP`) would treat all users as one. `TRUST_PROXY` tells the gateway where to find the real client IP:
 
-Only set it if the gateway can **only** be reached through the proxy (don't publish the gateway's port to the internet, or bind it to `127.0.0.1`). The proxy must also **overwrite** those headers instead of passing on what the browser sent, otherwise users can choose their own "IP". The examples below do that.
+| Setup | Setting | Client IP taken from |
+|---|---|---|
+| Your own proxy (nginx, Caddy, Traefik, …) | `TRUST_PROXY=1` | The **last** `X-Forwarded-For` entry, the one your proxy added. Earlier entries come from the browser and are ignored. |
+| Cloudflare Tunnel, or Cloudflare's proxy in front (also in front of your own proxy) | `TRUST_PROXY=cloudflare` | `CF-Connecting-IP`, which Cloudflare always sets itself. |
+
+Only set it if the gateway can **only** be reached through the proxy (don't publish the gateway's port to the internet, or bind it to `127.0.0.1`). Otherwise anyone can send these headers directly and pick their own "IP".
+
+*`TRUST_PROXY=cloudflare` exists since v0.16.0-beta.3. Older gateways read `CF-Connecting-IP` and the **first** `X-Forwarded-For` entry with `TRUST_PROXY=1`, which clients can fake behind a non-Cloudflare proxy, so update if you use one.*
 
 Also set `ALLOWED_ORIGINS` to your public address so other websites can't use your gateway.
 
@@ -38,27 +45,23 @@ server {
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection "upgrade";
         proxy_set_header Host $host;
-        # Overwrite, don't append - see TRUST_PROXY above.
-        proxy_set_header X-Forwarded-For $remote_addr;
-        proxy_set_header CF-Connecting-IP "";
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_read_timeout 1h;
     }
 }
 ```
 
-`$proxy_add_x_forwarded_for`, which many examples use, **appends** to what the browser sent; don't use it with `TRUST_PROXY=1`.
+Use `TRUST_PROXY=1` with this.
 
 ## Caddy
 
 ```caddy
 voice.example.com {
-    reverse_proxy 127.0.0.1:8080 {
-        header_up -CF-Connecting-IP
-    }
+    reverse_proxy 127.0.0.1:8080
 }
 ```
 
-Caddy gets the certificate automatically, proxies WebSockets without extra settings, and replaces `X-Forwarded-For` with the real client IP by default.
+Caddy gets the certificate automatically and proxies WebSockets and `X-Forwarded-For` without extra settings. Use `TRUST_PROXY=1`.
 
 ## Traefik (Docker labels)
 
@@ -76,15 +79,13 @@ services:
       - traefik.http.routers.webspeak3.entrypoints=websecure
       - traefik.http.routers.webspeak3.tls.certresolver=letsencrypt
       - traefik.http.services.webspeak3.loadbalancer.server.port=8080
-      - traefik.http.routers.webspeak3.middlewares=webspeak3-strip-cf
-      - traefik.http.middlewares.webspeak3-strip-cf.headers.customrequestheaders.CF-Connecting-IP=
 ```
 
-Traefik handles WebSockets automatically and, by default, ignores `X-Forwarded-For` from clients it doesn't trust.
+Traefik handles WebSockets and `X-Forwarded-For` automatically.
 
 ## Cloudflare Tunnel
 
-The repository's `docker-compose.yml` already includes a `cloudflared` service. Point the tunnel's public hostname at `http://webspeak3:8080`, put the token in `.env` as `CLOUDFLARE_TUNNEL_TOKEN`, and keep `TRUST_PROXY=1`. Cloudflare sets `CF-Connecting-IP` itself, and the gateway publishes no port, so nothing else can reach it.
+The repository's `docker-compose.yml` already includes a `cloudflared` service. Point the tunnel's public hostname at `http://webspeak3:8080`, put the token in `.env` as `CLOUDFLARE_TUNNEL_TOKEN`, and keep `TRUST_PROXY=cloudflare`. Cloudflare sets `CF-Connecting-IP` itself, and the gateway publishes no port, so nothing else can reach it.
 
 ## Client and gateway on different hosts
 
