@@ -11,7 +11,10 @@ No. WebSpeak3 connects to any reachable TeamSpeak 3 or TeamSpeak 6 server exactl
 - Some servers reject connections without a valid identity/UID — WebSpeak3 keeps a persistent identity across sessions automatically, so this is normally not an issue, but a corrupted local identity could cause it. Try creating a fresh identity in **Options** (if available) or clearing site data as a last resort.
 
 **Can I connect to more than one server at once?**
-You can switch servers from the same tab (old connection tears down cleanly), or open WebSpeak3 in another tab for a second, simultaneous connection.
+Yes. Use **In new tab** in the connect dialog: each server gets its own tab inside WebSpeak3 and stays connected while you switch between them.
+
+**The address field is a dropdown / greyed out and I can't type a server.**
+The admin of this instance has limited it to specific servers (`ALLOWED_SERVERS`), so you can only pick one of those. See [Configuration & Environment Variables](Configuration-and-Environment-Variables#which-servers-visitors-can-use).
 
 **I opened a link and it connected me automatically without asking — what happened?**
 Someone sent you an auto-connect link (a URL with a `?connect=...` parameter), or you're on an instance set up to auto-connect to one server by default. This is intentional — see [Auto-Connect Links](https://github.com/Moepchi/webspeak3#-auto-connect-links) in the README. If the connection fails, the connect dialog opens prefilled so you can fix it and retry by hand.
@@ -22,7 +25,7 @@ Someone sent you an auto-connect link (a URL with a `?connect=...` parameter), o
 See the [Audio Settings](Audio-Settings) page — this is almost always either a browser permission that needs resetting, or a non-HTTPS self-hosted deployment (mic access requires a secure context; it's blocked on plain `http://` except on `localhost`).
 
 **Nobody can hear me / I can't hear anyone.**
-- Check **Options → Wiedergabe** for the right output device, and **Options → Aufnahme** for the right input device.
+- Check **Options → Playback** for the right output device, and **Options → Capture** for the right input device.
 - Check the voice-activation threshold isn't set so high that you never key up — see [Audio Settings](Audio-Settings).
 - Confirm you're not muted/deafened (menu bar icons top-left).
 
@@ -37,13 +40,16 @@ Chrome, Edge, and other Chromium-based browsers are the primary target and get t
 **Does it work on mobile?**
 Yes — the layout is responsive on mobile Chromium browsers, with microphone support over HTTPS. Mobile Safari is experimental (see above).
 
-## Sounds & Design
+## Chat, Sounds & Design
 
 **How do I get my own notification sounds in?**
 See [Soundpacks & Custom Notification Sounds](Soundpacks).
 
+**Which formatting works in chat?**
+TeamSpeak BBCode (`[b]`, `[i]`, `[u]`, `[s]`, `[color]`, `[size]`, `[left]`/`[center]`/`[right]`, `[list]`, `[hr]`, `[url]`, `[img]`, `[noparse]`) and the Markdown TeamSpeak 6 sends (`**bold**`, `*italic*`, `~~strike~~`, `` `code` ``, `[label](url)`, `> quotes`, lists, `#` headings). Images are shown as links unless you turn on **Options → Application → Load images in chat**; it's off by default because loading an image shows your IP address to whoever hosts it.
+
 **Can I change how WebSpeak3 looks?**
-Yes — see [Creating a Custom Design](Creating-a-Custom-Design). You can also just switch to the built-in **Nova** design in Options → Design without writing any CSS.
+Yes — see [Creating a Custom Design](Creating-a-Custom-Design). You can also just switch to the built-in **Nova** design in Options → Appearance without writing any CSS.
 
 ## Self-hosting
 
@@ -57,7 +63,16 @@ Check that you're serving over HTTPS if you need microphone access from anywhere
 Yes. On `SIGTERM` (e.g. `docker compose up -d --force-recreate` or any other container restart), the gateway gracefully disconnects every live TeamSpeak session first, instead of just killing the process — this avoids the target server briefly rejecting a fast client-side reconnect with `ClientTooManyClonesConnected` (stale duplicate identity). The browser then auto-reconnects with exponential backoff and resumes the same session. Nothing to configure; this is built in as of `v0.12.3-beta.3`.
 
 **Can I make my instance auto-connect visitors to a specific server, so they don't have to type anything in?**
-Yes — see [Auto-Connect Links](https://github.com/Moepchi/webspeak3#-auto-connect-links) in the README. Either send out a `?connect=...` share link (works on any deployment, no rebuild), or bake in a default server at build time (`--build-arg DEFAULT_SERVER=...`) so every visitor to your instance auto-connects with no link needed at all. As of `v0.12.5-beta.1`.
+Yes — see [Auto-Connect Links](https://github.com/Moepchi/webspeak3#-auto-connect-links) in the README. Either send out a `?connect=...` share link (works on any deployment, no rebuild), or set `DEFAULT_SERVER` (and optionally `DEFAULT_CHANNEL`) on the container so every visitor auto-connects with no link needed at all. See [Configuration & Environment Variables](Configuration-and-Environment-Variables).
+
+**Can I stop visitors from connecting to servers other than mine?**
+Yes. Set `ALLOWED_SERVERS` to your server(s); the gateway refuses everything else. The connect dialog then offers only those servers as a dropdown, or a locked field if there's just one (turn that off with `SERVER_PICKER=0`). See [Configuration & Environment Variables](Configuration-and-Environment-Variables#which-servers-visitors-can-use).
+
+**My TeamSpeak server is on the same network as the gateway and connecting fails.**
+The gateway refuses private/LAN addresses by default. Set `ALLOW_PRIVATE_TARGETS=1`.
+
+**Where's the full list of settings?**
+On the [Configuration & Environment Variables](Configuration-and-Environment-Variables) page.
 
 ## Reporting a problem
 

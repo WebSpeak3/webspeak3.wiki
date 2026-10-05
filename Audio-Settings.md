@@ -2,13 +2,13 @@
 
 WebSpeak3 currently transmits voice using **voice activation** (it starts sending audio automatically once you speak loud enough) — there is no push-to-talk yet. This page covers how to tune that, and the other audio options available.
 
-## Playback (Options → Wiedergabe)
+## Playback (Options → Playback)
 
 - **Ausgabegerät (Output device)** — pick which speaker/headset WebSpeak3 plays audio through. Works even in browsers that don't support `AudioContext.setSinkId` natively.
 - **Voice volume** — overall playback volume, shown in dB.
 - **Play test tone** — plays a short tone through the selected output device, so you can check it's the right one before joining a server.
 
-## Recording (Options → Aufnahme)
+## Recording (Options → Capture)
 
 - **Mikrofon (Input device)** — pick which microphone to use.
 - **Voice activation threshold** — the slider under the mic level bar. Speak normally and watch the live level bar; set the threshold just above your room's background noise level so WebSpeak3 doesn't key up on silence, but does key up as soon as you talk.

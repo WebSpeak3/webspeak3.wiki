@@ -4,7 +4,7 @@ WebSpeak3 lets you build your own visual theme ("design") without touching any c
 
 ## Getting started
 
-1. Open **Options → Design**.
+1. Open **Options → Appearance**.
 2. Click **+ Neues Design** (+ New Design).
 3. Give it a **name**.
 4. Pick a **base layout**:
@@ -15,7 +15,7 @@ WebSpeak3 lets you build your own visual theme ("design") without touching any c
 5. Write your CSS in the text box (see below).
 6. Click **Speichern** (Save) — your design is saved locally and selected immediately.
 
-Your design is stored in your browser's local storage. It is **not** synced anywhere automatically — use **Exportieren** (Export) to save it as a `.json` file, and **Design importieren** (Import) to load one someone else shared with you, or to restore your own on another device/browser.
+Your design is stored in your browser's local storage. It is **not** synced anywhere automatically — use **Export** to save it as a `.json` file, and **Import design** to load one someone else shared with you, or to restore your own on another device/browser.
 
 ## Writing the CSS
 
@@ -101,7 +101,7 @@ To share a design with someone else:
 
 1. Export it (downloads a `.json` file).
 2. Send them the file.
-3. They open **Options → Design → Design importieren** and select the file.
+3. They open **Options → Appearance → Import design** and select the file.
 
 ## Troubleshooting
 

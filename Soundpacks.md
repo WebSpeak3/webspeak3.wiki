@@ -20,7 +20,7 @@ Click **Upload** next to the event you want to change and pick an audio file. Su
 
 ## Importing a whole soundpack
 
-Click **Soundpack importieren** at the top of the Sounds screen, and select a `.ts3soundpack` or `.zip` file.
+Click **Import soundpack (.ts3soundpack)** at the top of the Sounds screen, and select a `.ts3soundpack` or `.zip` file.
 
 WebSpeak3 reads the audio files inside the archive and matches them to events by filename — it looks for TeamSpeak's usual internal names (e.g. a file with "userenteredchannel" or "enter" in its name is matched to **Join**; "gotpoked" or "poke" to **Poke**). This means most real `.ts3soundpack` files, and simple zips of appropriately-named audio files, work out of the box.
 
