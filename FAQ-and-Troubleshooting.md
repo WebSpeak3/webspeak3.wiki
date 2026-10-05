@@ -8,7 +8,7 @@ No. WebSpeak3 connects to any reachable TeamSpeak 3 or TeamSpeak 6 server exactl
 **"Connection failed" / it just hangs on connect.**
 - Double-check the server address and port.
 - If you're self-hosting WebSpeak3, make sure the gateway can actually reach the TeamSpeak server (firewalls, Docker networking).
-- Some servers reject connections without a valid identity/UID — WebSpeak3 keeps a persistent identity across sessions automatically, so this is normally not an issue, but a corrupted local identity could cause it. Try creating a fresh identity in **Options** (if available) or clearing site data as a last resort.
+- Some servers reject connections without a valid identity/UID — WebSpeak3 keeps a persistent identity across sessions automatically, so this is normally not an issue, but a corrupted local identity could cause it. Try creating a fresh identity in **Tools → Identities**; export the old one first if you want to keep it (see [Identities](Identities)).
 
 **Can I connect to more than one server at once?**
 Yes. Use **In new tab** in the connect dialog: each server gets its own tab inside WebSpeak3 and stays connected while you switch between them.
@@ -57,7 +57,7 @@ Yes — see [Creating a Custom Design](Creating-a-Custom-Design). You can also j
 The main [README](https://github.com/Moepchi/webspeak3#-installation) covers Docker (recommended) and manual installation in detail, including the architecture (browser ↔ gateway ↔ Rust connector ↔ TeamSpeak server).
 
 **I'm self-hosting and something doesn't work that works on the official demo/client.**
-Check that you're serving over HTTPS if you need microphone access from anywhere other than `localhost`, and that your reverse proxy (if any) passes WebSocket connections through correctly (the gateway uses a WebSocket, not plain HTTP, for the browser connection).
+Check that you're serving over HTTPS if you need microphone access from anywhere other than `localhost`, and that your reverse proxy (if any) passes WebSocket connections through correctly (the gateway uses a WebSocket, not plain HTTP, for the browser connection). Working nginx, Caddy and Traefik configurations are on [Running behind a Reverse Proxy](Reverse-Proxy).
 
 **I restarted/redeployed the gateway and clients briefly dropped, then came back on their own — is that expected?**
 Yes. On `SIGTERM` (e.g. `docker compose up -d --force-recreate` or any other container restart), the gateway gracefully disconnects every live TeamSpeak session first, instead of just killing the process — this avoids the target server briefly rejecting a fast client-side reconnect with `ClientTooManyClonesConnected` (stale duplicate identity). The browser then auto-reconnects with exponential backoff and resumes the same session. Nothing to configure; this is built in as of `v0.12.3-beta.3`.

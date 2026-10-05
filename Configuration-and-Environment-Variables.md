@@ -53,7 +53,7 @@ services:
 | `ALLOWED_ORIGINS` | unset (any origin) | Comma-separated list of web origins allowed to open `/ws`, e.g. `https://voice.example.com`. Stops other websites from quietly using your gateway as their relay. |
 | `MAX_CONNECTIONS_PER_IP` | `10` | Concurrent `/ws` connections per client IP. `0` disables the limit. |
 | `MAX_CONNECTIONS` | `300` | Concurrent `/ws` connections in total. `0` disables the limit. |
-| `TRUST_PROXY` | off | Set to `1` when the gateway is **only** reachable through a reverse proxy or tunnel (e.g. cloudflared). Per-IP limits then use `CF-Connecting-IP` / `X-Forwarded-For` instead of the proxy's address. Don't set it on a directly exposed gateway, since clients could then fake their IP. |
+| `TRUST_PROXY` | off | Set to `1` when the gateway is **only** reachable through a reverse proxy or tunnel (e.g. cloudflared). Per-IP limits then use `CF-Connecting-IP` / `X-Forwarded-For` instead of the proxy's address. Don't set it on a directly exposed gateway, since clients could then fake their IP. The proxy has to overwrite those headers; see [Running behind a Reverse Proxy](Reverse-Proxy#trust_proxy-and-the-client-ip). |
 
 ### Screen sharing (TURN)
 
