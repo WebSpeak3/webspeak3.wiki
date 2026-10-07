@@ -52,6 +52,7 @@ services:
 |---|---|---|
 | `ALLOWED_ORIGINS` | unset (any origin) | Comma-separated list of web origins allowed to open `/ws`, e.g. `https://voice.example.com`. Stops other websites from quietly using your gateway as their relay. |
 | `MAX_CONNECTIONS_PER_IP` | `10` | Concurrent `/ws` connections per client IP. `0` disables the limit. |
+| `CONNECT_RATE_LIMIT` | `30` | Server connects per client IP per minute. Each connect starts a new TeamSpeak session, so this keeps anyone from flooding a server through your gateway. `0` disables it. |
 | `MAX_CONNECTIONS` | `300` | Concurrent `/ws` connections in total. `0` disables the limit. |
 | `TRUST_PROXY` | off | Only when the gateway is reachable **solely** through a proxy or tunnel, so per-IP limits see the real client instead of the proxy. `cloudflare` (Cloudflare Tunnel or Cloudflare proxy in front) uses `CF-Connecting-IP`. `1` (your own nginx, Caddy, Traefik, …) uses the last `X-Forwarded-For` entry, the one your proxy added. Don't set it on a directly exposed gateway, since clients could then fake their IP. See [Running behind a Reverse Proxy](Reverse-Proxy#trust_proxy-and-the-client-ip). *`cloudflare` since v0.16.0-beta.3; before that, use `1`.* |
 
