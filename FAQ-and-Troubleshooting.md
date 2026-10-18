@@ -45,11 +45,14 @@ Yes — the layout is responsive on mobile Chromium browsers, with microphone su
 **How do I get my own notification sounds in?**
 See [Soundpacks & Custom Notification Sounds](Soundpacks).
 
+**The sounds changed when I switched to Command Center.**
+That's intended: Command Center has its own short synthetic sounds. The other layouts use the default chimes. Sounds you uploaded yourself are used in every layout.
+
 **Which formatting works in chat?**
 TeamSpeak BBCode (`[b]`, `[i]`, `[u]`, `[s]`, `[color]`, `[size]`, `[left]`/`[center]`/`[right]`, `[list]`, `[hr]`, `[url]`, `[img]`, `[noparse]`) and the Markdown TeamSpeak 6 sends (`**bold**`, `*italic*`, `~~strike~~`, `` `code` ``, `[label](url)`, `> quotes`, lists, `#` headings). Images are shown as links unless you turn on **Options → Application → Load images in chat**; it's off by default because loading an image shows your IP address to whoever hosts it.
 
 **Can I change how WebSpeak3 looks?**
-Yes — see [Creating a Custom Design](Creating-a-Custom-Design). You can also just switch to the built-in **Nova** design in Options → Appearance without writing any CSS.
+Yes — see [Creating a Custom Design](Creating-a-Custom-Design). You can also just pick one of the built-in layouts in Options → Appearance without writing any CSS: **Standard**, **Nova**, **GreenTeaSpeak**, **Pulse** or **Command Center**.
 
 ## Self-hosting
 
@@ -60,7 +63,7 @@ The main [README](https://github.com/Moepchi/webspeak3#-installation) covers Doc
 Check that you're serving over HTTPS if you need microphone access from anywhere other than `localhost`, and that your reverse proxy (if any) passes WebSocket connections through correctly (the gateway uses a WebSocket, not plain HTTP, for the browser connection). Working nginx, Caddy and Traefik configurations are on [Running behind a Reverse Proxy](Reverse-Proxy).
 
 **I restarted/redeployed the gateway and clients briefly dropped, then came back on their own — is that expected?**
-Yes. On `SIGTERM` (e.g. `docker compose up -d --force-recreate` or any other container restart), the gateway gracefully disconnects every live TeamSpeak session first, instead of just killing the process — this avoids the target server briefly rejecting a fast client-side reconnect with `ClientTooManyClonesConnected` (stale duplicate identity). The browser then auto-reconnects with exponential backoff and resumes the same session. Nothing to configure; this is built in as of `v0.12.3-beta.3`.
+Yes. On `SIGTERM` (e.g. `docker compose up -d --force-recreate` or any other container restart), the gateway gracefully disconnects every live TeamSpeak session first, instead of just killing the process — this avoids the target server briefly rejecting a fast client-side reconnect with `ClientTooManyClonesConnected` (stale duplicate identity). The browser then auto-reconnects with exponential backoff and puts you back into the channel you were in (with its password, if you had entered one). Nothing to configure; this is built in as of `v0.12.3-beta.3`.
 
 **Can I make my instance auto-connect visitors to a specific server, so they don't have to type anything in?**
 Yes — see [Auto-Connect Links](https://github.com/Moepchi/webspeak3#-auto-connect-links) in the README. Either send out a `?connect=...` share link (works on any deployment, no rebuild), or set `DEFAULT_SERVER` (and optionally `DEFAULT_CHANNEL`) on the container so every visitor auto-connects with no link needed at all. See [Configuration & Environment Variables](Configuration-and-Environment-Variables).
