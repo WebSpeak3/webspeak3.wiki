@@ -1,6 +1,6 @@
 # WebSpeak3 Wiki
 
-Welcome! This wiki covers using and customizing WebSpeak3 beyond what's in the [README](https://github.com/Moepchi/webspeak3#readme) (for installation, deployment, and architecture, see the README and the [beta roadmap](https://github.com/Moepchi/webspeak3/blob/main/ROADMAP.md)).
+Welcome! This wiki covers using and customizing WebSpeak3 beyond what's in the [README](https://github.com/WebSpeak3/webspeak3#readme) (for installation, deployment, and architecture, see the README and the [beta roadmap](https://github.com/WebSpeak3/webspeak3/blob/main/ROADMAP.md)).
 
 ## Pages
 

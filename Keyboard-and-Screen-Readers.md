@@ -56,4 +56,4 @@ The search field above the tree filters it as you type. `Escape` clears the sear
 - Custom key bindings for mute, deafen or whisper.
 - Push-to-talk while another program (like a game) has focus. Browsers don't allow that.
 
-Missing something, or something doesn't work with your screen reader? Please open an [issue](https://github.com/Moepchi/webspeak3/issues) and mention which screen reader and browser you use.
+Missing something, or something doesn't work with your screen reader? Please open an [issue](https://github.com/WebSpeak3/webspeak3/issues) and mention which screen reader and browser you use.

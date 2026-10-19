@@ -17,7 +17,7 @@ Yes. Use **In new tab** in the connect dialog: each server gets its own tab insi
 The admin of this instance has limited it to specific servers (`ALLOWED_SERVERS`), so you can only pick one of those. See [Configuration & Environment Variables](Configuration-and-Environment-Variables#which-servers-visitors-can-use).
 
 **I opened a link and it connected me automatically without asking — what happened?**
-Someone sent you an auto-connect link (a URL with a `?connect=...` parameter), or you're on an instance set up to auto-connect to one server by default. This is intentional — see [Auto-Connect Links](https://github.com/Moepchi/webspeak3#-auto-connect-links) in the README. If the connection fails, the connect dialog opens prefilled so you can fix it and retry by hand.
+Someone sent you an auto-connect link (a URL with a `?connect=...` parameter), or you're on an instance set up to auto-connect to one server by default. This is intentional — see [Auto-Connect Links](https://github.com/WebSpeak3/webspeak3#-auto-connect-links) in the README. If the connection fails, the connect dialog opens prefilled so you can fix it and retry by hand.
 
 ## Voice & Microphone
 
@@ -35,7 +35,7 @@ Adjust the hangover delay and/or activation threshold — see [Audio Settings](A
 ## Browser support
 
 **Which browser should I use?**
-Chrome, Edge, and other Chromium-based browsers are the primary target and get the most complete audio/device support. Firefox is fully supported for core client and voice functionality. Safari and Mobile Safari are experimental — the UI works, but audio/microphone behavior is still being validated across devices. See the [beta roadmap](https://github.com/Moepchi/webspeak3/blob/main/ROADMAP.md).
+Chrome, Edge, and other Chromium-based browsers are the primary target and get the most complete audio/device support. Firefox is fully supported for core client and voice functionality. Safari and Mobile Safari are experimental — the UI works, but audio/microphone behavior is still being validated across devices. See the [beta roadmap](https://github.com/WebSpeak3/webspeak3/blob/main/ROADMAP.md).
 
 **Does it work on mobile?**
 Yes — the layout is responsive on mobile Chromium browsers, with microphone support over HTTPS. Mobile Safari is experimental (see above).
@@ -57,7 +57,7 @@ Yes — see [Creating a Custom Design](Creating-a-Custom-Design). You can also j
 ## Self-hosting
 
 **Where do I find deployment instructions?**
-The main [README](https://github.com/Moepchi/webspeak3#-installation) covers Docker (recommended) and manual installation in detail, including the architecture (browser ↔ gateway ↔ Rust connector ↔ TeamSpeak server).
+The main [README](https://github.com/WebSpeak3/webspeak3#-installation) covers Docker (recommended) and manual installation in detail, including the architecture (browser ↔ gateway ↔ Rust connector ↔ TeamSpeak server).
 
 **I'm self-hosting and something doesn't work that works on the official demo/client.**
 Check that you're serving over HTTPS if you need microphone access from anywhere other than `localhost`, and that your reverse proxy (if any) passes WebSocket connections through correctly (the gateway uses a WebSocket, not plain HTTP, for the browser connection). Working nginx, Caddy and Traefik configurations are on [Running behind a Reverse Proxy](Reverse-Proxy).
@@ -66,7 +66,7 @@ Check that you're serving over HTTPS if you need microphone access from anywhere
 Yes. On `SIGTERM` (e.g. `docker compose up -d --force-recreate` or any other container restart), the gateway gracefully disconnects every live TeamSpeak session first, instead of just killing the process — this avoids the target server briefly rejecting a fast client-side reconnect with `ClientTooManyClonesConnected` (stale duplicate identity). The browser then auto-reconnects with exponential backoff and puts you back into the channel you were in (with its password, if you had entered one). Nothing to configure; this is built in as of `v0.12.3-beta.3`.
 
 **Can I make my instance auto-connect visitors to a specific server, so they don't have to type anything in?**
-Yes — see [Auto-Connect Links](https://github.com/Moepchi/webspeak3#-auto-connect-links) in the README. Either send out a `?connect=...` share link (works on any deployment, no rebuild), or set `DEFAULT_SERVER` (and optionally `DEFAULT_CHANNEL`) on the container so every visitor auto-connects with no link needed at all. See [Configuration & Environment Variables](Configuration-and-Environment-Variables).
+Yes — see [Auto-Connect Links](https://github.com/WebSpeak3/webspeak3#-auto-connect-links) in the README. Either send out a `?connect=...` share link (works on any deployment, no rebuild), or set `DEFAULT_SERVER` (and optionally `DEFAULT_CHANNEL`) on the container so every visitor auto-connects with no link needed at all. See [Configuration & Environment Variables](Configuration-and-Environment-Variables).
 
 **Can I stop visitors from connecting to servers other than mine?**
 Yes. Set `ALLOWED_SERVERS` to your server(s); the gateway refuses everything else. The connect dialog then offers only those servers as a dropdown, or a locked field if there's just one (turn that off with `SERVER_PICKER=0`). See [Configuration & Environment Variables](Configuration-and-Environment-Variables#which-servers-visitors-can-use).
@@ -79,4 +79,4 @@ On the [Configuration & Environment Variables](Configuration-and-Environment-Var
 
 ## Reporting a problem
 
-Please use [GitHub Issues](https://github.com/Moepchi/webspeak3/issues). Include your browser and version, operating system, how you're running WebSpeak3 (official client/demo vs. self-hosted), and whether the issue is about voice, microphone access, or just the interface — see the [roadmap's feedback section](https://github.com/Moepchi/webspeak3/blob/main/ROADMAP.md#feedback) for details.
+Please use [GitHub Issues](https://github.com/WebSpeak3/webspeak3/issues). Include your browser and version, operating system, how you're running WebSpeak3 (official client/demo vs. self-hosted), and whether the issue is about voice, microphone access, or just the interface — see the [roadmap's feedback section](https://github.com/WebSpeak3/webspeak3/blob/main/ROADMAP.md#feedback) for details.

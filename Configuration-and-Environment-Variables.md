@@ -7,7 +7,7 @@ There are two kinds of settings:
 - **Runtime variables** are read by the gateway when it starts. Set them on the container (under `environment:` in Compose or with `-e` in `docker run`), then recreate the container. No rebuild needed.
 - **Build-time variables** are baked into the web client when it's built. With Docker they're `--build-arg`s for `docker compose build`. Outside Docker they're `VITE_*` variables for `npm run build` in `web/`.
 
-For installation itself, see the [README](https://github.com/Moepchi/webspeak3#readme).
+For installation itself, see the [README](https://github.com/WebSpeak3/webspeak3#readme).
 
 ## Example
 
@@ -58,7 +58,7 @@ services:
 
 ### Screen sharing (TURN)
 
-> **Status:** screen streaming is **alpha**. It only works with TeamSpeak 6 servers and native TS6 clients, using direct peer-to-peer connections. TS6's "Server" mode (SFU) isn't supported. See the [roadmap](https://github.com/Moepchi/webspeak3/blob/main/ROADMAP.md).
+> **Status:** screen streaming is **alpha**. It only works with TeamSpeak 6 servers and native TS6 clients, using direct peer-to-peer connections. TS6's "Server" mode (SFU) isn't supported. See the [roadmap](https://github.com/WebSpeak3/webspeak3/blob/main/ROADMAP.md).
 
 TURN is optional. Without it, browsers only use STUN (TeamSpeak's and Google's public STUN servers). That's enough for most home connections, but not when either side is behind CGNAT, a symmetric NAT or a strict firewall; then the stream stays black. A TURN server relays the stream in those cases.
 
@@ -128,7 +128,7 @@ Off by default. The **Feedback** menu entry only appears on the official instanc
 | `FEEDBACK_LOG_FILE` | `feedback.log` in the working directory | JSON-lines file submissions are appended to. |
 | `FEEDBACK_ALLOWED_ORIGIN` | `*` | CORS origin allowed to submit feedback. |
 | `GITHUB_TOKEN` | unset | Token with "Issues: write" access. When set, each submission also becomes a public GitHub issue. The contact e-mail is left out and only stays in the log file. |
-| `GITHUB_REPO` | `Moepchi/webspeak3` | Repository those issues are created in. |
+| `GITHUB_REPO` | `WebSpeak3/webspeak3` | Repository those issues are created in. |
 
 ## Build-time variables (web client)
 

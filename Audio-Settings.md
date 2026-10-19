@@ -33,7 +33,7 @@ If you use speakers and an open microphone instead of a headset, echo can be har
 2. Try **Advanced echo cancellation (Beta)** under Options → Capture. It's built for exactly this case and doesn't depend on how good your browser's own echo cancellation is.
 3. Try toggling **automatic gain control** off. AGC re-amplifies your mic signal after echo cancellation has already run, which can bring back faint echo that the canceller mostly removed — some speaker+mic setups sound noticeably cleaner with AGC off, at the cost of your own volume being less automatically leveled.
 4. Lower your speaker volume, and/or increase the physical distance between your mic and speakers, if possible — this reduces how much echo the AEC engine has to cancel in the first place, which any amount of software-side processing benefits from.
-5. If it's still not clean enough, a headset remains the reliable fix. Echo with open speakers is a known weak spot of browser-based voice chat in general; see [issue #2](https://github.com/Moepchi/webspeak3/issues/2) for the current state.
+5. If it's still not clean enough, a headset remains the reliable fix. Echo with open speakers is a known weak spot of browser-based voice chat in general; see [issue #2](https://github.com/WebSpeak3/webspeak3/issues/2) for the current state.
 
 ## Permissions
 
@@ -44,4 +44,4 @@ Your browser will ask for microphone permission the first time you enable the mi
 
 ## Known limitations
 
-Safari and Mobile Safari's audio/microphone behavior is still marked experimental — see the [beta roadmap](https://github.com/Moepchi/webspeak3/blob/main/ROADMAP.md) for the current status. If something doesn't work as expected there, a bug report with your Safari version and OS is genuinely useful.
+Safari and Mobile Safari's audio/microphone behavior is still marked experimental — see the [beta roadmap](https://github.com/WebSpeak3/webspeak3/blob/main/ROADMAP.md) for the current status. If something doesn't work as expected there, a bug report with your Safari version and OS is genuinely useful.
