@@ -10,7 +10,11 @@ WebSpeak3 can be used without a mouse, and the channel tree, menus and dialogs a
 | `Ctrl` + `D` | Disconnect |
 | `Ctrl` + `B` | Add a bookmark, prefilled with the current server |
 
-These don't fire while you're typing in a text field, so `Ctrl+D` in the chat input won't disconnect you. On macOS they use `Control`, not `Cmd`.
+These don't fire while you're typing in a text field, so `Ctrl+D` in the chat input won't disconnect you. On macOS they use `Control`, not `Cmd`. They're also listed under **Options → Hotkeys**.
+
+### Push-to-talk
+
+Set your own key (or a middle/side mouse button) under **Options → Hotkeys**. It only works while the WebSpeak3 tab is focused. See [Audio Settings](Audio-Settings#push-to-talk).
 
 ## Channel tree
 
@@ -49,7 +53,7 @@ The search field above the tree filters it as you type. `Escape` clears the sear
 
 ## Not available yet
 
-- **Push-to-talk:** voice activation is currently the only transmission mode. See [Audio Settings](Audio-Settings).
-- Custom key bindings / hotkeys for mute, deafen or whisper.
+- Custom key bindings for mute, deafen or whisper.
+- Push-to-talk while another program (like a game) has focus. Browsers don't allow that.
 
 Missing something, or something doesn't work with your screen reader? Please open an [issue](https://github.com/Moepchi/webspeak3/issues) and mention which screen reader and browser you use.

@@ -1,6 +1,6 @@
 # Audio Settings & Voice Activation
 
-WebSpeak3 currently transmits voice using **voice activation** (it starts sending audio automatically once you speak loud enough) — there is no push-to-talk yet. This page covers how to tune that, and the other audio options available.
+WebSpeak3 transmits voice using either **voice activation** (it starts sending audio automatically once you speak loud enough) or **push-to-talk**. This page covers how to set up both, and the other audio options available.
 
 ## Playback (Options → Playback)
 
@@ -16,6 +16,14 @@ WebSpeak3 currently transmits voice using **voice activation** (it starts sendin
 - **Start test** button — lets you hear your own mic through your selected output device (with the level bar active) so you can tune the threshold without actually connecting to a server.
 - **Echo cancellation** / **Remove background noise** / **Automatic gain control** — standard browser-level audio processing toggles. Turn noise suppression off if it's cutting into your voice or reacting strangely to background sound; turn echo cancellation off only if you're using headphones and it's causing audio artifacts.
 - **Advanced echo cancellation (Beta)** — replaces the browser's echo cancellation with Google's WebRTC AEC3, running inside WebSpeak3. Stronger, especially without a headset, but uses more CPU. While it's on, the normal echo cancellation checkbox is greyed out.
+
+### Push-to-talk
+
+Switch it on under **Options → Capture** (or **Options → Hotkeys**), then click the key button and press the key you want. Mouse buttons work too: middle and side buttons can be used, the left button cancels, and so does `Esc`.
+
+While push-to-talk is on, the toolbar shows a 🗣️ button instead of the activation slider. Hold it (mouse or touch) to talk, which also works on phones.
+
+The key only works while WebSpeak3 is the active window. Browsers don't let websites see keys pressed in other programs, so it won't work while you're in a game. Keys that type text are ignored while you're typing in a text field.
 
 ### Speaker + microphone setups (no headset)
 

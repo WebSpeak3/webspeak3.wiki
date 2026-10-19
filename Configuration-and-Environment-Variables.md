@@ -94,6 +94,10 @@ Only needed if you want to run your own [Design Store](Creating-a-Custom-Design)
 | `STORE_ADMIN_TOKEN` | unset | Moderation token. New submissions wait as "pending" until approved on `/api/store/admin`, where you enter the token. The token holder's own submissions skip the queue. Without it, nothing is ever published. |
 | `STORE_RESERVED_AUTHORS` | `Möpchi,Moepchi` | Comma-separated author names only the `STORE_ADMIN_TOKEN` holder may publish under, so nobody can impersonate you. Set your own name(s) here. |
 
+Uploads whose CSS is already in the store (ignoring comments, whitespace and case) are rejected, so nobody can re-submit an installed design unchanged.
+
+The store can also run as a separate process from the same image: `node dist/store-server.js` with the variables above. Route `/api/store/*` to it in your reverse proxy and leave `STORE_ENABLED` off on the gateway. That way, redeploying or restarting the store never drops anyone's voice connection.
+
 Submitted CSS is checked on the server: no `@import`, no `@font-face`, no external `url()`, only inline `data:` images.
 
 ### Feedback form
