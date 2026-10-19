@@ -82,6 +82,24 @@ Where to get one:
 | `LOG_CONNECTIONS` | off | Set to `1` to log connects and disconnects to the container log: target host, server name and time only, no nicknames or IPs. |
 | `RUST_LOG` | `warn` | Log level of the TeamSpeak connector, e.g. `RUST_LOG=debug` when troubleshooting a connection. Very noisy. |
 
+### Anonymous usage ping
+
+When the gateway starts and then once a day, it sends two things to `gateway.webspeak3.de`:
+
+- a random instance ID, made up on first start and stored in `instance-id` in the working directory. It isn't derived from anything and isn't used for anything else.
+- the version number.
+
+**Why:** It's the only way to know whether anyone self-hosts WebSpeak3 at all, and how many instances are still on an old version, for example after a security fix.
+
+**Not sent:** hostnames, TeamSpeak servers, user counts, settings or anything about the people using your instance. The receiving side doesn't store IP addresses, only the ID, the version, and when it was first and last seen. Entries are deleted after 90 days without a ping.
+
+The gateway says in its startup log when the ping is on.
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `TELEMETRY` | on | Set to `0` to turn the ping off completely. |
+| `TELEMETRY_ID_FILE` | `instance-id` in the working directory | Where the instance ID is kept. Put it on a volume if a container recreate shouldn't make a new one. |
+
 ### Design Store (your own catalog)
 
 Only needed if you want to run your own [Design Store](Creating-a-Custom-Design) instead of using the shared one. The client also has to point at it (`STORE_URL` build argument below).
