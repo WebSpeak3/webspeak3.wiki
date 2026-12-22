@@ -5,6 +5,7 @@ Welcome! This wiki covers using and customizing WebSpeak3 beyond what's in the [
 ## Pages
 
 - [Creating a Custom Design](Creating-a-Custom-Design) — build your own visual theme for WebSpeak3 using CSS, no coding required.
+- [Plugins](Plugins) — install plugins from the Plugin Store, what they may do, and how to write your own.
 - [Soundpacks & Custom Notification Sounds](Soundpacks) — replace event sounds one at a time, or import a whole `.ts3soundpack`.
 - [Audio Settings & Voice Activation](Audio-Settings) — tuning the mic, voice-activation threshold, hangover delay, and playback device.
 - [Identities](Identities) — what your identity is, why to back it up, moving it to another browser and importing your TeamSpeak 3 identity.

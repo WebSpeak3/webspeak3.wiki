@@ -102,14 +102,15 @@ The gateway says in its startup log when the ping is on.
 
 ### Design Store (your own catalog)
 
-Only needed if you want to run your own [Design Store](Creating-a-Custom-Design) instead of using the shared one. The client also has to point at it (`STORE_URL` build argument below).
+Only needed if you want to run your own [Design Store](Creating-a-Custom-Design) and [Plugin Store](Plugins) instead of using the shared one. The client also has to point at it (`STORE_URL` build argument below).
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `STORE_ENABLED` | off | Set to `1` to enable `/api/store/themes` on this gateway. Returns 404 while unset. |
+| `STORE_ENABLED` | off | Set to `1` to enable `/api/store/themes` and `/api/store/plugins` on this gateway. Returns 404 while unset. |
 | `STORE_DATA_FILE` | `store-themes.json` in the working directory | Where submitted designs (including screenshots) are stored. Mount a volume over it so they survive a container recreate. |
+| `STORE_PLUGINS_FILE` | `store-plugins.json` next to `STORE_DATA_FILE` | Where submitted plugins are stored. |
 | `STORE_ALLOWED_ORIGIN` | `*` | CORS origin allowed to use the store endpoint. |
-| `STORE_ADMIN_TOKEN` | unset | Moderation token. New submissions wait as "pending" until approved on `/api/store/admin`, where you enter the token. The token holder's own submissions skip the queue. Without it, nothing is ever published. |
+| `STORE_ADMIN_TOKEN` | unset | Moderation token. New designs and plugins wait as "pending" until approved on `/api/store/admin`, where you enter the token. The token holder's own submissions skip the queue. Without it, nothing is ever published. |
 | `STORE_RESERVED_AUTHORS` | `Möpchi,Moepchi` | Comma-separated author names only the `STORE_ADMIN_TOKEN` holder may publish under, so nobody can impersonate you. Set your own name(s) here. |
 
 Uploads whose CSS is already in the store (ignoring comments, whitespace and case) are rejected, so nobody can re-submit an installed design unchanged.
@@ -136,7 +137,7 @@ Off by default. The **Feedback** menu entry only appears on the official instanc
 |---|---|---|---|
 | `DEFAULT_SERVER` / `DEFAULT_CHANNEL` | `VITE_DEFAULT_SERVER` / `VITE_DEFAULT_CHANNEL` | unset | Server/channel to auto-connect to, baked into the client. The runtime variables of the same name win. |
 | `DONATE_URL` | `VITE_DONATE_URL` | project's Ko-fi link | The donate button. Empty (`DONATE_URL=`) removes it; any other value points it elsewhere. |
-| `STORE_URL` | `VITE_STORE_URL` | shared catalog | Design Store catalog the client uses, e.g. `https://your-gateway.example.com/api/store/themes`. |
+| `STORE_URL` | `VITE_STORE_URL` | shared catalog | Design Store catalog the client uses, e.g. `https://your-gateway.example.com/api/store/themes`. The Plugin Store is the same URL ending in `/plugins`. |
 | — | `VITE_GATEWAY_URL` | same host as the page | Gateway address when the client is hosted somewhere else, e.g. `wss://gateway.example.com` (the `/ws` path is added automatically). Needs real TLS when the page is served over HTTPS. |
 | — | `VITE_DEMO_MODE` | off | `true` builds the offline demo with simulated data and no gateway (what the GitHub Pages demo uses). |
 
