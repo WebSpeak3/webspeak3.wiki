@@ -12,6 +12,8 @@ Plugins from the store have been reviewed. Plugins loaded from a file haven't, s
 
 Under **Options → Addons** you can switch each plugin off, open its window or remove it. Removing a plugin also deletes the data it saved.
 
+When a plugin from the store gets a new version, WebSpeak3 tells you once and shows an **Update** button next to it.
+
 ### What a plugin can and can't do
 
 A plugin runs isolated from the rest of the page. It can't reach the internet, can't see your identities, passwords or settings, and can't change the WebSpeak3 interface. It can only do what you allowed when you installed it:
