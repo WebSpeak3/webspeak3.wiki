@@ -21,14 +21,14 @@ A plugin runs isolated from the rest of the page. It can't reach the internet, c
 | Read chat and pokes | It sees chat messages and pokes in the server tab you have open. |
 | Send chat messages | It can write in chat as you (at most 5 messages per 10 seconds). |
 | Show notices | It can show a small notice, or a system notification while WebSpeak3 is in the background. |
-| Show its own window | It gets a small window in the bottom right corner. |
+| Show its own window | It gets a small window in the bottom right corner and may add one button to the toolbar. |
 
 Plugins only see the server tab that is currently active.
 
 ## Starter plugins
 
 - **Dice**: write `!roll`, `!roll 2d6` or `!roll d20+3` in any chat. It only answers your own rolls, so a channel full of people with the plugin still gives one answer.
-- **Notes**: a small notepad window with one note per server. The notes stay in your browser.
+- **Notes**: a small notepad window with one note per server. Open it with the 📝 button in the toolbar. The notes stay in your browser.
 
 ## Writing your own
 
@@ -48,7 +48,7 @@ ws3.on("chat", ({ message, self, target, clientId }) => {
 });
 ```
 
-Permission names are `chat.read`, `chat.send`, `notify` and `panel`. Everything goes through the `ws3` object: chat and poke events, `sendChat`, `notify`, a `panel` window made of simple HTML, and a small `storage` (100 KB per plugin).
+Permission names are `chat.read`, `chat.send`, `notify` and `panel`. Everything goes through the `ws3` object: chat and poke events, `sendChat`, `notify`, a `panel` window made of simple HTML, a toolbar `button` that can open it, and a small `storage` (100 KB per plugin).
 
 The full reference is in the [developer guide](https://github.com/WebSpeak3/webspeak3/blob/main/docs/plugins.md). The [dice](https://github.com/WebSpeak3/webspeak3/blob/main/plugins/dice.js) and [notes](https://github.com/WebSpeak3/webspeak3/blob/main/plugins/notes.js) plugins are short examples to start from.
 
