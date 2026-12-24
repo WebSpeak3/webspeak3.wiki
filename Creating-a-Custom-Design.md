@@ -22,7 +22,7 @@ Your design is stored in your browser's local storage. It is **not** synced anyw
 
 ## Sharing it in the Design Store
 
-Under **Design → Store** you can publish your design for everyone. New submissions are reviewed before they show up. Themes may style the app but not load anything from outside: `url()` only works with inline `data:` images.
+Under **Options → Appearance → Store** you can publish your design for everyone. New submissions are reviewed before they show up. Themes may style the app but not load anything from outside: `url()` only works with inline `data:` images.
 
 **Updating a published theme:** upload the new version with the **same name and author**. Once it's approved it replaces the old one, and everyone who installed it from the store gets an update notice. If you edit an installed store theme yourself, it becomes your own copy and no longer gets updates.
 
